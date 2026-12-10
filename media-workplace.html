@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAPTIVATE AI — Media Workplace</title>
+<meta name="description" content="Photography, video coverage, graphic design, print orders and client management.">
+<style>
+:root{--bg:#080b12;--side:#0d111a;--card:#111827;--card2:#172033;--line:#263246;--txt:#f8fafc;--muted:#94a3b8;--purple:#8b5cf6;--purple2:#a78bfa;--green:#22c55e;--red:#ef4444;--amber:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh}.side{width:250px;background:var(--side);border-right:1px solid var(--line);padding:22px 16px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:5}.brand{font-weight:800;font-size:18px;padding:8px 10px 22px}.brand small{display:block;color:var(--purple2);font-size:11px;margin-top:5px}.navlabel{color:#64748b;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;padding:16px 10px 7px}.nav button{width:100%;display:flex;gap:11px;align-items:center;border:0;background:transparent;color:#cbd5e1;text-align:left;padding:11px 12px;border-radius:9px;margin:2px 0}.nav button.active,.nav button:hover{background:#21183b;color:#fff}.main{margin-left:250px;width:calc(100% - 250px)}.top{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080b12ee;backdrop-filter:blur(12px);z-index:4}.top a{color:var(--purple2);text-decoration:none}.wrap{max-width:1450px;margin:auto;padding:28px}.hero{padding:30px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 85% 20%,#8b5cf633,transparent 40%),linear-gradient(135deg,#111827,#0b1020);margin-bottom:22px}.eyebrow{color:#c4b5fd;font-size:11px;font-weight:bold;letter-spacing:1px}.hero h1{font-size:32px;margin:10px 0}.hero p{color:var(--muted);line-height:1.6;max-width:760px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.stat,.panel,.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:7px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button,.btn{border:1px solid var(--line);border-radius:9px;background:#111827;color:#e2e8f0;padding:10px 13px}.tabs button.active,.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}.btn.danger{color:#fecaca;border-color:#7f1d1d}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel h2{font-size:17px;margin:0 0 14px}.panel p.help{color:var(--muted);font-size:12px;line-height:1.5}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{color:#cbd5e1;font-size:12px}.field input,.field select,.field textarea,.api-input{width:100%;background:#080d17;border:1px solid #334155;color:#f8fafc;padding:11px;border-radius:8px;min-width:0}.field textarea{min-height:78px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:580px}.table th,.table td{text-align:left;border-bottom:1px solid var(--line);padding:11px 9px;font-size:12px;vertical-align:top}.table th{color:#94a3b8;font-weight:600}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#25203c;color:#c4b5fd;font-size:10px}.muted{color:var(--muted)}.notice{padding:11px 13px;border-radius:9px;background:#172033;color:#cbd5e1;margin:12px 0;font-size:12px;line-height:1.5}.notice.error{background:#3b1118;color:#fecaca}.notice.ok{background:#10291d;color:#bbf7d0}.hidden{display:none!important}.listempty{padding:22px;color:var(--muted);text-align:center;border:1px dashed #334155;border-radius:10px}.login{max-width:460px;margin:8vh auto;padding:25px}.login .panel{padding:25px}.asset{padding:11px;border:1px solid var(--line);border-radius:9px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin:8px 0}.asset small{display:block;color:var(--muted);margin-top:4px}.mobiletoggle{display:none}.footer{color:#64748b;text-align:center;padding:30px;font-size:11px}
+@media(max-width:900px){.side{transform:translateX(-100%);transition:.2s}.side.open{transform:translateX(0)}.main{margin-left:0;width:100%}.mobiletoggle{display:inline-block;background:transparent;color:white;border:0;font-size:22px}.stats{grid-template-columns:repeat(2,1fr)}.wrap{padding:18px}.top{padding:0 16px}}@media(max-width:620px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:22px}.hero h1{font-size:25px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}}
+</style>
+</head>
+<body>
+<div id="loginView" class="login">
+  <div class="panel">
+    <div class="eyebrow">CAPTIVATE AI · MEDIA WORKPLACE</div>
+    <h1>Sign in to your workspace</h1>
+    <p class="muted">Use the same CAPTIVATE AI owner account you use for Business OS and Music OS.</p>
+    <div class="field"><label>Cloudflare Worker API URL</label><input id="apiBase" class="api-input" value="https://captivate-ai-api.sirwhitethepolymath.workers.dev"></div>
+    <div class="field" style="margin-top:12px"><label>Email</label><input id="loginEmail" type="email" autocomplete="username"></div>
+    <div class="field" style="margin-top:12px"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
+    <div class="actions"><button class="btn primary" id="loginBtn">Sign in</button></div>
+    <div id="loginMessage" class="notice hidden"></div>
+    <p class="help muted">This page uses your existing CAPTIVATE authentication. It does not create a separate Media Workplace account.</p>
+  </div>
+</div>
+
+<div id="appView" class="shell hidden">
+<aside class="side" id="sidebar">
+  <div class="brand">CAPTIVATE AI<small>MEDIA WORKPLACE</small></div>
+  <div class="navlabel">Creative operations</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-tab="overview">◈ Overview</button>
+    <button data-tab="clients">♙ Clients</button>
+    <button data-tab="projects">▣ Projects & shoots</button>
+    <button data-tab="quotes">▤ Quotations</button>
+    <button data-tab="payments">₦ Payments</button>
+    <button data-tab="assets">▧ Media library</button>
+    <button data-tab="passport">▣ Passport photo</button>
+    <button data-tab="settings">⚙ Workspace setup</button>
+  </nav>
+  <div class="navlabel">CAPTIVATE</div><nav class="nav"><a href="captivate.html" style="display:block;color:#c4b5fd;text-decoration:none;padding:11px">← Main workspace</a></nav>
+</aside>
+<main class="main">
+<header class="top"><div><button class="mobiletoggle" id="menuBtn">☰</button> <strong id="businessName">Media Workplace</strong></div><div><span class="pill">D1 connected app</span> <button class="btn" id="refreshBtn">Refresh</button> <button class="btn" id="logoutBtn">Sign out</button></div></header>
+<div class="wrap">
+<section class="hero">
+  <div class="eyebrow">CREATIVE PRODUCTION · CLIENT OPERATIONS</div>
+  <h1>Your creative business, organized.</h1>
+  <p>Manage photography, event video coverage, graphic design, business cards, flyers, passport-photo orders, clients, quotations, payments and media files from one workspace.</p>
+  <div class="actions"><button class="btn primary" data-jump="projects">Create project</button><button class="btn" data-jump="clients">Add client</button></div>
+</section>
+<div class="stats">
+  <div class="stat"><span>Clients</span><strong id="statClients">0</strong></div>
+  <div class="stat"><span>Active projects</span><strong id="statProjects">0</strong></div>
+  <div class="stat"><span>Open quotations</span><strong id="statQuotes">0</strong></div>
+  <div class="stat"><span>Payments recorded (NGN minor units)</span><strong id="statPayments">₦0</strong></div>
+</div>
+<div id="globalMessage" class="notice hidden"></div>
+
+<section id="tab-overview" class="tabpage">
+ <div class="grid">
+  <div class="panel"><h2>Creative service desk</h2><p class="help">Start a project using one of the supported service categories. Project records are stored in your business workspace.</p><div class="actions"><button class="btn" data-service="Photography">Photography</button><button class="btn" data-service="Video coverage">Video coverage</button><button class="btn" data-service="Graphic design">Graphic design</button><button class="btn" data-service="Business / ID cards">Cards</button><button class="btn" data-service="Flyers & posters">Flyers</button><button class="btn" data-service="Passport photos">Passport photos</button></div></div>
+  <div class="panel"><h2>Workflow</h2><p class="help">Client enquiry → project/shoot → quotation → payment record → upload and organize media → mark project delivered.</p><p class="notice">File uploads require an R2 bucket binding named <b>MEDIA_BUCKET</b>. Database records work through the existing CRM_DB binding after migration 0004.</p></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h2>Recent projects</h2><div id="recentProjects"></div></div>
+</section>
+
+<section id="tab-clients" class="tabpage hidden">
+ <div class="grid">
+  <div class="panel"><h2>Add a client</h2><form id="clientForm" class="formgrid">
+   <div class="field"><label>Client name *</label><input name="name" required></div><div class="field"><label>Email</label><input name="email" type="email"></div>
+   <div class="field"><label>Phone</label><input name="phone"></div><div class="field"><label>Company</label><input name="company"></div>
+   <div class="field full"><label>Address</label><input name="address"></div><div class="field full"><label>Notes</label><textarea name="notes"></textarea></div>
+   <div class="field full"><button class="btn primary">Save client</button></div>
+  </form></div>
+  <div class="panel"><h2>Client directory</h2><div id="clientList"></div></div>
+ </div>
+</section>
+
+<section id="tab-projects" class="tabpage hidden">
+ <div class="grid">
+  <div class="panel"><h2>Create a project / booking</h2><form id="projectForm" class="formgrid">
+   <div class="field full"><label>Project title *</label><input name="title" required placeholder="e.g. Wedding coverage — Wilson family"></div>
+   <div class="field"><label>Service *</label><select name="service_type"><option>Photography</option><option>Video coverage</option><option>Graphic design</option><option>Business / ID cards</option><option>Flyers & posters</option><option>Passport photos</option></select></div>
+   <div class="field"><label>Client</label><select name="client_id" id="projectClient"><option value="">No client linked</option></select></div>
+   <div class="field"><label>Event / shoot date</label><input name="event_date" type="date"></div><div class="field"><label>Delivery due date</label><input name="due_date" type="date"></div>
+   <div class="field"><label>Location</label><input name="location"></div><div class="field"><label>Quoted amount (NGN)</label><input name="quoted_amount" type="number" min="0" step="0.01"></div>
+   <div class="field"><label>Currency</label><select name="currency"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></div>
+   <div class="field full"><label>Brief / requirements</label><textarea name="description" placeholder="Coverage scope, design dimensions, print quantity, photo requirements..."></textarea></div>
+   <div class="field full"><button class="btn primary">Create project</button></div>
+  </form></div>
+  <div class="panel"><h2>Project board</h2><div id="projectList"></div></div>
+ </div>
+</section>
+
+<section id="tab-quotes" class="tabpage hidden">
+ <div class="grid">
+  <div class="panel"><h2>Create quotation</h2><form id="quoteForm" class="formgrid">
+   <div class="field full"><label>Quotation title *</label><input name="title" required placeholder="Photography package quotation"></div>
+   <div class="field"><label>Client</label><select name="client_id" id="quoteClient"><option value="">Select client</option></select></div>
+   <div class="field"><label>Project</label><select name="project_id" id="quoteProject"><option value="">Select project</option></select></div>
+   <div class="field"><label>Subtotal</label><input name="subtotal" type="number" min="0" step="0.01" value="0"></div>
+   <div class="field"><label>Tax / extra charges</label><input name="tax" type="number" min="0" step="0.01" value="0"></div>
+   <div class="field"><label>Currency</label><select name="currency"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></div>
+   <div class="field"><label>Valid until</label><input name="valid_until" type="date"></div>
+   <div class="field full"><label>Items / services (one item per line)</label><textarea name="items" placeholder="Event photography package — 1&#10;Edited images — 50"></textarea></div>
+   <div class="field full"><label>Notes</label><textarea name="notes"></textarea></div>
+   <div class="field full"><button class="btn primary">Save quotation</button></div>
+  </form></div>
+  <div class="panel"><h2>Quotations</h2><div id="quoteList"></div></div>
+ </div>
+</section>
+
+<section id="tab-payments" class="tabpage hidden">
+ <div class="grid">
+  <div class="panel"><h2>Record payment</h2><form id="paymentForm" class="formgrid">
+   <div class="field"><label>Client</label><select name="client_id" id="paymentClient"><option value="">Select client</option></select></div>
+   <div class="field"><label>Project</label><select name="project_id" id="paymentProject"><option value="">Select project</option></select></div>
+   <div class="field"><label>Quotation</label><select name="quote_id" id="paymentQuote"><option value="">Select quotation</option></select></div>
+   <div class="field"><label>Amount received *</label><input name="amount" type="number" min="0.01" step="0.01" required></div>
+   <div class="field"><label>Currency</label><select name="currency"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></div>
+   <div class="field"><label>Payment method</label><select name="payment_method"><option>Transfer</option><option>Cash</option><option>POS</option><option>Card</option><option>Other</option></select></div>
+   <div class="field"><label>Reference</label><input name="reference"></div><div class="field"><label>Date received</label><input name="paid_at" type="date"></div>
+   <div class="field full"><label>Notes</label><textarea name="notes"></textarea></div>
+   <div class="field full"><button class="btn primary">Save payment record</button></div>
+  </form><p class="help">This records a payment reported by the business. It does not collect money or verify a bank transfer.</p></div>
+  <div class="panel"><h2>Payment history</h2><div id="paymentList"></div></div>
+ </div>
+</section>
+
+<section id="tab-assets" class="tabpage hidden">
+ <div class="grid">
+  <div class="panel"><h2>Upload media / deliverables</h2><form id="uploadForm" class="formgrid">
+   <div class="field full"><label>Choose file *</label><input name="file" type="file" required accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,application/pdf,audio/mpeg,audio/wav"></div>
+   <div class="field"><label>Category</label><select name="category"><option>Photography originals</option><option>Edited photographs</option><option>Video footage</option><option>Video export</option><option>Graphic design</option><option>Business cards</option><option>Flyers & posters</option><option>Passport photo</option><option>Client deliverable</option><option>General</option></select></div>
+   <div class="field"><label>Project</label><select name="project_id" id="assetProject"><option value="">Select project</option></select></div>
+   <div class="field"><label>Client</label><select name="client_id" id="assetClient"><option value="">Select client</option></select></div>
+   <div class="field"><label>Caption</label><input name="caption"></div>
+   <div class="field full"><button class="btn primary">Upload to Media Library</button></div>
+  </form><div class="notice">Maximum file size: 50 MB. Files are stored in your private R2 bucket; access is checked through your signed-in business account.</div></div>
+  <div class="panel"><h2>Media library</h2><div id="assetList"></div></div>
+ </div>
+</section>
+
+<section id="tab-passport" class="tabpage hidden">
+ <div class="grid">
+  <div class="panel"><h2>Passport photo preparation desk</h2><p class="help">Upload a client photo, link it to a Passport photos project and store the prepared file in the Media Library. This release provides secure file storage and job tracking; automatic biometric compliance, background removal and print-size certification are not included.</p>
+   <form id="passportForm" class="formgrid">
+    <div class="field full"><label>Client photo *</label><input type="file" name="file" accept="image/jpeg,image/png,image/webp" required></div>
+    <div class="field"><label>Client</label><select name="client_id" id="passportClient"><option value="">Select client</option></select></div>
+    <div class="field"><label>Passport project</label><select name="project_id" id="passportProject"><option value="">Select project</option></select></div>
+    <div class="field full"><label>Caption / client reference</label><input name="caption" placeholder="Client name and photo requirements"></div>
+    <div class="field full"><button class="btn primary">Save passport photo file</button></div>
+   </form>
+  </div>
+  <div class="panel"><h2>Passport-photo workflow</h2><ol class="help"><li>Create or select a client.</li><li>Create a Passport photos project.</li><li>Upload the original photograph.</li><li>Track editing, print preparation and delivery in the project board.</li></ol><p class="notice">Confirm the required country, dimensions and background with the receiving authority or client before final printing.</p></div>
+ </div>
+</section>
+
+<section id="tab-settings" class="tabpage hidden">
+ <div class="panel"><h2>Workspace connection</h2><p class="help">The Media Workplace API uses the same CAPTIVATE owner account and CRM_DB D1 database as Business OS and Music OS.</p><div class="field"><label>Worker API URL</label><input id="settingsApi" class="api-input"></div><div class="actions"><button class="btn primary" id="saveApi">Save API URL</button><button class="btn" id="reconnect">Reconnect</button></div><div id="settingsMessage" class="notice hidden"></div><p class="notice">For private media uploads, bind a Cloudflare R2 bucket to the Worker with the variable name <b>MEDIA_BUCKET</b>. Never put R2 credentials or provider secrets in this page.</p></div>
+</section>
+<div class="footer">CAPTIVATE AI · Media Workplace · Built by Sirwhite The Polymath</div>
+</div>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let token=localStorage.getItem("captivate_session_token")||"", data={clients:[],projects:[],quotes:[],payments:[],assets:[]};
+let API=(localStorage.getItem("captivate_media_api")||"https://captivate-ai-api.sirwhitethepolymath.workers.dev").replace(/\/+$/,"");
+const money=(minor,c="NGN")=>{try{return new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:2}).format((Number(minor)||0)/100)}catch{return `${c} ${(Number(minor)||0)/100}`}};
+function message(el,msg,type="ok"){el.textContent=msg;el.className="notice "+type;el.classList.remove("hidden");}
+function hideMessage(el){el.classList.add("hidden");}
+async function api(path,opts={}){const headers={...(opts.headers||{}),Authorization:"Bearer "+token};if(opts.body&&!(opts.body instanceof FormData))headers["Content-Type"]="application/json";const res=await fetch(API+path,{...opts,headers});let out;const ct=res.headers.get("content-type")||"";out=ct.includes("application/json")?await res.json():await res.text();if(!res.ok)throw new Error(out?.error||out?.message||`Request failed (${res.status})`);return out;}
+function formObj(form){return Object.fromEntries(new FormData(form).entries());}
+function minor(v){return Math.round((Number(v)||0)*100);}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function options(id,items,label){const el=$(id);if(!el)return;const old=el.value;el.innerHTML=`<option value="">${label}</option>`+items.map(x=>`<option value="${esc(x.id)}">${esc(x.name||x.title||x.quote_number||x.file_name)}</option>`).join("");if(items.some(x=>x.id===old))el.value=old;}
+function table(headers,rows){if(!rows.length)return '<div class="listempty">No records yet. Add your first record to get started.</div>';return `<div class="tablewrap"><table class="table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;}
+function render(){
+ $("#statClients").textContent=data.clients.length;$("#statProjects").textContent=data.projects.filter(x=>!["delivered","cancelled"].includes(x.status)).length;$("#statQuotes").textContent=data.quotes.filter(x=>!["accepted","rejected","paid"].includes(x.status)).length;
+ const paid=data.payments.filter(x=>x.currency==="NGN").reduce((s,x)=>s+(Number(x.amount_minor)||0),0);$("#statPayments").textContent=money(paid,"NGN");
+ options("#projectClient",data.clients,"No client linked");options("#quoteClient",data.clients,"Select client");options("#quoteProject",data.projects,"Select project");options("#paymentClient",data.clients,"Select client");options("#paymentProject",data.projects,"Select project");options("#paymentQuote",data.quotes,"Select quotation");options("#assetProject",data.projects,"Select project");options("#assetClient",data.clients,"Select client");options("#passportClient",data.clients,"Select client");options("#passportProject",data.projects.filter(x=>x.service_type==="Passport photos"),"Select passport project");
+ $("#clientList").innerHTML=table(["Client","Contact","Company",""],data.clients.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="muted">${esc(x.address||"")}</span></td><td>${esc(x.email||"")}<br>${esc(x.phone||"")}</td><td>${esc(x.company||"—")}</td><td><button class="btn danger" data-delete="clients" data-id="${esc(x.id)}">Delete</button></td></tr>`));
+ $("#projectList").innerHTML=table(["Project","Service / client","Status","Actions"],data.projects.map(x=>{const cl=data.clients.find(c=>c.id===x.client_id);return `<tr><td><b>${esc(x.title)}</b><br><span class="muted">${esc(x.event_date||"No event date")}</span></td><td>${esc(x.service_type)}<br>${esc(cl?.name||"No client")}</td><td><select data-status="${esc(x.id)}" class="api-input"><option ${x.status==="lead"?"selected":""}>lead</option><option ${x.status==="quoted"?"selected":""}>quoted</option><option ${x.status==="booked"?"selected":""}>booked</option><option ${x.status==="in_progress"?"selected":""}>in_progress</option><option ${x.status==="editing"?"selected":""}>editing</option><option ${x.status==="ready"?"selected":""}>ready</option><option ${x.status==="delivered"?"selected":""}>delivered</option><option ${x.status==="cancelled"?"selected":""}>cancelled</option></select></td><td><button class="btn danger" data-delete="projects" data-id="${esc(x.id)}">Delete</button></td></tr>`}));
+ $("#quoteList").innerHTML=table(["Quotation","Client / project","Amount","Status"],data.quotes.map(x=>`<tr><td><b>${esc(x.title)}</b><br><span class="muted">${esc(x.quote_number||x.id.slice(0,8))}</span></td><td>${esc(data.clients.find(c=>c.id===x.client_id)?.name||"—")}<br>${esc(data.projects.find(p=>p.id===x.project_id)?.title||"—")}</td><td>${money(x.total_minor,x.currency)}</td><td><select data-quote-status="${esc(x.id)}" class="api-input"><option ${x.status==="draft"?"selected":""}>draft</option><option ${x.status==="sent"?"selected":""}>sent</option><option ${x.status==="accepted"?"selected":""}>accepted</option><option ${x.status==="rejected"?"selected":""}>rejected</option><option ${x.status==="paid"?"selected":""}>paid</option></select></td></tr>`));
+ $("#paymentList").innerHTML=table(["Date","Client / project","Amount","Reference"],data.payments.map(x=>`<tr><td>${esc(x.paid_at||x.created_at||"")}</td><td>${esc(data.clients.find(c=>c.id===x.client_id)?.name||"—")}<br>${esc(data.projects.find(p=>p.id===x.project_id)?.title||"—")}</td><td>${money(x.amount_minor,x.currency)}</td><td>${esc(x.reference||x.payment_method||"—")}</td></tr>`));
+ $("#assetList").innerHTML=data.assets.length?data.assets.map(x=>`<div class="asset"><div><b>${esc(x.file_name)}</b><small>${esc(x.category)} · ${(Number(x.size_bytes)/1024/1024).toFixed(2)} MB · ${esc(x.created_at||"")}</small></div><div><button class="btn" data-download="${esc(x.id)}">Download</button> <button class="btn danger" data-delete-asset="${esc(x.id)}">Delete</button></div></div>`).join(""):'<div class="listempty">No media files uploaded yet.</div>';
+ $("#recentProjects").innerHTML=data.projects.length?table(["Project","Service","Status"],data.projects.slice(0,6).map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.service_type)}</td><td><span class="pill">${esc(x.status)}</span></td></tr>`)):'<div class="listempty">Your projects will appear here.</div>';
+}
+async function load(){const r=await api("/media/bootstrap");data=r.records;$("#businessName").textContent=r.business?.name||"Media Workplace";render();}
+function showTab(tab){$$(".tabpage").forEach(x=>x.classList.add("hidden"));$("#tab-"+tab).classList.remove("hidden");$$("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));$("#sidebar").classList.remove("open");}
+async function connect(){API=$("#apiBase")?.value?.trim().replace(/\/+$/,"")||API;localStorage.setItem("captivate_media_api",API);const r=await api("/auth/me");$("#loginView").classList.add("hidden");$("#appView").classList.remove("hidden");$("#settingsApi").value=API;await load();}
+$("#loginBtn").addEventListener("click",async()=>{const el=$("#loginMessage");hideMessage(el);try{API=$("#apiBase").value.trim().replace(/\/+$/,"");localStorage.setItem("captivate_media_api",API);const r=await fetch(API+"/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("#loginEmail").value.trim(),password:$("#loginPassword").value})});const out=await r.json();if(!r.ok)throw new Error(out.error||"Sign in failed.");token=out.token;localStorage.setItem("captivate_session_token",token);await connect();}catch(e){message(el,e.message,"error");}});
+$("#logoutBtn").addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});}catch{}token="";localStorage.removeItem("captivate_session_token");$("#appView").classList.add("hidden");$("#loginView").classList.remove("hidden");});
+$("#refreshBtn").addEventListener("click",()=>load().catch(e=>message($("#globalMessage"),e.message,"error")));
+$("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab);});
+$$("[data-jump]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.jump)));
+$$("[data-service]").forEach(b=>b.addEventListener("click",()=>{showTab("projects");$("#projectForm").elements.service_type.value=b.dataset.service;}));
+$("#clientForm").addEventListener("submit",async e=>{e.preventDefault();try{await api("/media/clients",{method:"POST",body:JSON.stringify(formObj(e.target))});e.target.reset();await load();message($("#globalMessage"),"Client saved successfully.");}catch(x){message($("#globalMessage"),x.message,"error");}});
+$("#projectForm").addEventListener("submit",async e=>{e.preventDefault();try{const b=formObj(e.target);b.quoted_minor=minor(b.quoted_amount);delete b.quoted_amount;await api("/media/projects",{method:"POST",body:JSON.stringify(b)});e.target.reset();await load();message($("#globalMessage"),"Project created successfully.");}catch(x){message($("#globalMessage"),x.message,"error");}});
+$("#quoteForm").addEventListener("submit",async e=>{e.preventDefault();try{const b=formObj(e.target);b.subtotal_minor=minor(b.subtotal);b.tax_minor=minor(b.tax);b.total_minor=b.subtotal_minor+b.tax_minor;b.quote_number="MW-"+Date.now().toString().slice(-8);b.items_json=b.items.split("\\n").filter(Boolean).map(description=>({description}));delete b.subtotal;delete b.tax;delete b.items;await api("/media/quotes",{method:"POST",body:JSON.stringify(b)});e.target.reset();await load();message($("#globalMessage"),"Quotation saved. It has not been emailed or paid automatically.");}catch(x){message($("#globalMessage"),x.message,"error");}});
+$("#paymentForm").addEventListener("submit",async e=>{e.preventDefault();try{const b=formObj(e.target);b.amount_minor=minor(b.amount);delete b.amount;await api("/media/payments",{method:"POST",body:JSON.stringify(b)});e.target.reset();await load();message($("#globalMessage"),"Payment record saved. This is a manual record, not payment verification.");}catch(x){message($("#globalMessage"),x.message,"error");}});
+async function uploadForm(form,categoryDefault){const fd=new FormData(form);if(!fd.get("category")&&categoryDefault)fd.set("category",categoryDefault);const out=await api("/media/assets/upload",{method:"POST",body:fd});form.reset();await load();message($("#globalMessage"),"File uploaded to the private Media Library.");}
+$("#uploadForm").addEventListener("submit",async e=>{e.preventDefault();try{await uploadForm(e.target);}catch(x){message($("#globalMessage"),x.message,"error");}});
+$("#passportForm").addEventListener("submit",async e=>{e.preventDefault();try{const fd=new FormData(e.target);fd.set("category","Passport photo");const out=await api("/media/assets/upload",{method:"POST",body:fd});e.target.reset();await load();message($("#globalMessage"),"Passport photo original saved. Complete the required crop, background and size checks before delivery.");}catch(x){message($("#globalMessage"),x.message,"error");}});
+$("#saveApi").addEventListener("click",()=>{API=$("#settingsApi").value.trim().replace(/\/+$/,"");localStorage.setItem("captivate_media_api",API);message($("#settingsMessage"),"API URL saved.");});
+$("#reconnect").addEventListener("click",()=>load().then(()=>message($("#settingsMessage"),"Connection successful.")).catch(e=>message($("#settingsMessage"),e.message,"error")));
+document.addEventListener("click",async e=>{const d=e.target.closest("[data-delete]");if(d&&confirm("Delete this record? This cannot be undone.")){try{await api(`/media/${d.dataset.delete}/${d.dataset.id}`,{method:"DELETE"});await load();}catch(x){message($("#globalMessage"),x.message,"error");}}
+const da=e.target.closest("[data-delete-asset]");if(da&&confirm("Permanently delete this stored file?")){try{await api(`/media/assets/${da.dataset.deleteAsset}`,{method:"DELETE"});await load();}catch(x){message($("#globalMessage"),x.message,"error");}}
+const dl=e.target.closest("[data-download]");if(dl){try{const res=await fetch(API+`/media/assets/${dl.dataset.download}/download`,{headers:{Authorization:"Bearer "+token}});if(!res.ok){const j=await res.json();throw new Error(j.error||"Download failed");}const blob=await res.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=data.assets.find(x=>x.id===dl.dataset.download)?.file_name||"media-file";a.click();URL.revokeObjectURL(url);}catch(x){message($("#globalMessage"),x.message,"error");}}
+});
+document.addEventListener("change",async e=>{if(e.target.matches("[data-status]")){try{await api(`/media/projects/${e.target.dataset.status}`,{method:"PATCH",body:JSON.stringify({status:e.target.value})});await load();}catch(x){message($("#globalMessage"),x.message,"error");}}
+if(e.target.matches("[data-quote-status]")){try{await api(`/media/quotes/${e.target.dataset.quoteStatus}`,{method:"PATCH",body:JSON.stringify({status:e.target.value})});await load();}catch(x){message($("#globalMessage"),x.message,"error");}}});
+$("#apiBase").value=API;
+if(token){connect().catch(e=>{token="";localStorage.removeItem("captivate_session_token");$("#loginView").classList.remove("hidden");message($("#loginMessage"),"Your session needs attention: "+e.message,"error");});}
+</script>
+</body>
+</html>
